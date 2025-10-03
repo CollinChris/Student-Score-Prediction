@@ -1,0 +1,140 @@
+2025-10-03 12:51:43,781 - student_project - INFO - Starting main execution
+2025-10-03 12:51:43,781 - student_project - DEBUG - Loading config from ./src/config.yaml
+2025-10-03 12:51:43,802 - student_project - INFO - Config loaded successfully
+2025-10-03 12:51:43,802 - student_project - DEBUG - Loading CSV from ./data/student_data.csv
+2025-10-03 12:51:43,844 - student_project - INFO - Data loaded: 15900 rows, 18 columns
+2025-10-03 12:51:43,844 - student_project - DEBUG - Initializing DataPrep
+2025-10-03 12:51:43,844 - student_project - INFO - DataPrep initialized
+2025-10-03 12:51:43,844 - student_project - DEBUG - Starting clean_data
+2025-10-03 12:51:43,844 - student_project - INFO - Starting data cleaning.
+2025-10-03 12:51:45,210 - student_project - INFO - Post-Imputation CCA Counts:
+2025-10-03 12:51:45,210 - student_project - INFO - CCA
+Clubs     4055
+Sports    3973
+None      3959
+Arts      3913
+2025-10-03 12:51:45,210 - student_project - INFO - 
+Imputation Success: No missing CCA left: 0
+2025-10-03 12:51:45,210 - student_project - DEBUG - Config invalid_ages: [-5, -4]
+2025-10-03 12:51:45,245 - student_project - INFO - Missing attendance_rate after imputation: 0
+2025-10-03 12:51:45,247 - student_project - INFO - Imputed attendance_rate stats:
+count    15895.000000
+mean        93.276187
+std          7.919468
+min         40.000000
+25%         92.000000
+50%         95.000000
+75%         97.000000
+max        100.000000
+2025-10-03 12:51:45,247 - student_project - DEBUG - Using default bin_edges: [-1000000000.0, 5, 10, 1000000000.0]
+2025-10-03 12:51:45,258 - student_project - INFO - New features created: bin_hours, hours_squared, attendance_squared, attendance_x_hours, attendance_x_hours_sleep
+2025-10-03 12:51:45,262 - student_project - INFO - Data cleaning completed.
+2025-10-03 12:51:45,262 - student_project - INFO - Data cleaning completed: 15895 rows, 17 columns
+2025-10-03 12:51:45,262 - student_project - DEBUG - Initializing ModelTraining
+2025-10-03 12:51:45,262 - student_project - DEBUG - Initial param_dist for randomforest_tuned: {'model__n_estimators': 'randint(100, 301)', 'model__max_depth': [10, 20, 30], 'model__min_samples_split': 'randint(2, 11)', 'model__min_samples_leaf': 'randint(1, 5)'}
+2025-10-03 12:51:45,275 - student_project - DEBUG - Updated param_dist for randomforest_tuned after param_grid: {'model__n_estimators': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FEA66890>, 'model__max_depth': [10, 20, 30], 'model__min_samples_split': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE99D610>, 'model__min_samples_leaf': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE9C2D50>}
+2025-10-03 12:51:45,275 - student_project - DEBUG - Initial param_dist for GradientBoosting_tuned: {'model__n_estimators': 'randint(100, 301)', 'model__learning_rate': 'uniform(0.01, 0.19)', 'model__max_depth': [3, 5, 7], 'model__min_samples_split': 'randint(2, 6)'}
+2025-10-03 12:51:45,275 - student_project - DEBUG - Updated param_dist for GradientBoosting_tuned after param_grid: {'model__n_estimators': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE6A2290>, 'model__learning_rate': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82C490>, 'model__max_depth': [3, 5, 7], 'model__min_samples_split': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FF82C390>}
+2025-10-03 12:51:45,275 - student_project - DEBUG - Initial param_dist for SVR_tuned: {'model__kernel': ['rbf'], 'model__C': 'uniform(0.1, 9.9)', 'model__epsilon': 'uniform(0.01, 0.19)', 'model__gamma': ['scale', 'auto', 0.1]}
+2025-10-03 12:51:45,275 - student_project - DEBUG - Updated param_dist for SVR_tuned after param_grid: {'model__kernel': ['rbf'], 'model__C': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82CD10>, 'model__epsilon': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82D250>, 'model__gamma': ['scale', 'auto', 0.1]}
+2025-10-03 12:51:45,275 - student_project - INFO - ModelTraining initialized with tuned models: ['randomforest_tuned', 'GradientBoosting_tuned', 'SVR_tuned']
+2025-10-03 12:51:45,275 - student_project - INFO - ModelTraining initialized
+2025-10-03 12:51:45,275 - student_project - DEBUG - Starting split_data
+2025-10-03 12:51:45,275 - student_project - INFO - Starting data splitting.
+2025-10-03 12:51:45,292 - student_project - INFO - Data splitting completed. Train (12716, 16), Val (1589, 16), Test (1590, 16)
+2025-10-03 12:51:45,292 - student_project - INFO - Data split: Train (12716, 16), Val (1589, 16), Test (1590, 16)
+2025-10-03 12:51:45,292 - student_project - DEBUG - Starting train_and_evaluate_baseline_models
+2025-10-03 12:51:45,292 - student_project - INFO - Starting model training and evaluation.
+2025-10-03 12:51:45,625 - student_project - INFO - Linear Regression -> MSE: 82.30, MAE: 7.21, RMSE: 9.07, RSE: 0.14, R²: 0.56, R² SD: 0.0082
+2025-10-03 12:51:46,322 - student_project - INFO - Lasso Regression -> MSE: 101.29, MAE: 8.02, RMSE: 10.06, RSE: 0.15, R²: 0.46, R² SD: 0.0071
+2025-10-03 12:51:46,584 - student_project - INFO - Ridge Regression -> MSE: 82.29, MAE: 7.20, RMSE: 9.07, RSE: 0.14, R²: 0.56, R² SD: 0.0081
+2025-10-03 12:51:47,301 - student_project - INFO - ElasticNet Regression -> MSE: 116.27, MAE: 8.59, RMSE: 10.78, RSE: 0.16, R²: 0.38, R² SD: 0.0074
+2025-10-03 12:52:27,642 - student_project - INFO - Random Forest -> MSE: 54.87, MAE: 5.35, RMSE: 7.41, RSE: 0.11, R²: 0.71, R² SD: 0.0148
+2025-10-03 12:52:36,159 - student_project - INFO - Gradient Boosting -> MSE: 60.10, MAE: 5.96, RMSE: 7.75, RSE: 0.12, R²: 0.68, R² SD: 0.0143
+2025-10-03 12:53:23,918 - student_project - INFO - Support Vector Regression -> MSE: 63.39, MAE: 6.02, RMSE: 7.96, RSE: 0.12, R²: 0.66, R² SD: 0.0136
+2025-10-03 12:53:23,918 - student_project - INFO - Baseline models trained and evaluated
+2025-10-03 12:53:23,918 - student_project - DEBUG - Starting train_and_evaluate_tuned_models
+2025-10-03 12:53:23,923 - student_project - INFO - Starting hyperparameter tuning and evaluation.
+2025-10-03 12:53:23,923 - student_project - DEBUG - Final param_dist for randomforest_tuned: {'model__n_estimators': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FEA66890>, 'model__max_depth': [10, 20, 30], 'model__min_samples_split': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE99D610>, 'model__min_samples_leaf': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE9C2D50>}
+2025-10-03 12:56:09,503 - student_project - INFO - randomforest_tuned -> MSE: 54.10, MAE: 5.38, RMSE: 7.36, RSE: 0.11, R²: 0.71, R² SD: 0.0340
+2025-10-03 12:56:09,503 - student_project - INFO - Best parameters for randomforest_tuned: {'model__max_depth': 20, 'model__min_samples_leaf': 2, 'model__min_samples_split': 5, 'model__n_estimators': 113}
+2025-10-03 12:56:09,503 - student_project - DEBUG - Final param_dist for GradientBoosting_tuned: {'model__n_estimators': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FE6A2290>, 'model__learning_rate': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82C490>, 'model__max_depth': [3, 5, 7], 'model__min_samples_split': <scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x00000235FF82C390>}
+2025-10-03 12:58:17,211 - student_project - INFO - GradientBoosting_tuned -> MSE: 52.00, MAE: 5.36, RMSE: 7.21, RSE: 0.11, R²: 0.72, R² SD: 0.0408
+2025-10-03 12:58:17,211 - student_project - INFO - Best parameters for GradientBoosting_tuned: {'model__learning_rate': np.float64(0.026813575389864702), 'model__max_depth': 7, 'model__min_samples_split': 5, 'model__n_estimators': 289}
+2025-10-03 12:58:17,211 - student_project - DEBUG - Final param_dist for SVR_tuned: {'model__kernel': ['rbf'], 'model__C': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82CD10>, 'model__epsilon': <scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x00000235FF82D250>, 'model__gamma': ['scale', 'auto', 0.1]}
+2025-10-03 13:02:30,521 - student_project - INFO - SVR_tuned -> MSE: 58.53, MAE: 5.65, RMSE: 7.65, RSE: 0.11, R²: 0.69, R² SD: 0.0378
+2025-10-03 13:02:30,521 - student_project - INFO - Best parameters for SVR_tuned: {'model__C': np.float64(6.864308836372036), 'model__epsilon': np.float64(0.12589936497869797), 'model__gamma': 0.1, 'model__kernel': 'rbf'}
+2025-10-03 13:02:30,588 - student_project - DEBUG - Returning tuned_models: {'randomforest_tuned': Pipeline(steps=[('preprocessor',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('scaler',
+                                                                   StandardScaler())]),
+                                                  ['n_male', 'n_female', 'age',
+                                                   'hours_per_week',
+                                                   'attendance_rate',
+                                                   'time_asleep',
+                                                   'hours_squared',
+                                                   'attendance_squared',
+                                                   'attendance_x_hours',
+                                                   'attendance_x_hours_sleep']),
+                                                 ('nom',
+                                                  Pipeline(steps=[('onehot',
+                                                                   OneHotEncoder(dtype=<class 'float'>,
+                                                                                 handle_unknown='ignore',
+                                                                                 sparse_output=False))]),
+                                                  ['number_of_siblings',
+                                                   'direct_admission',
+                                                   'learning_style', 'tuition',
+                                                   'CCA'])])),
+                ('model',
+                 RandomForestRegressor(max_depth=20, min_samples_leaf=2,
+                                       min_samples_split=5,
+                                       n_estimators=113))]), 'GradientBoosting_tuned': Pipeline(steps=[('preprocessor',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('scaler',
+                                                                   StandardScaler())]),
+                                                  ['n_male', 'n_female', 'age',
+                                                   'hours_per_week',
+                                                   'attendance_rate',
+                                                   'time_asleep',
+                                                   'hours_squared',
+                                                   'attendance_squared',
+                                                   'attendance_x_hours',
+                                                   'attendance_x_hours_sleep']),
+                                                 ('nom',
+                                                  Pipeline(steps=[('onehot',
+                                                                   OneHotEncoder(dtype=<class 'float'>,
+                                                                                 handle_unknown='ignore',
+                                                                                 sparse_output=False))]),
+                                                  ['number_of_siblings',
+                                                   'direct_admission',
+                                                   'learning_style', 'tuition',
+                                                   'CCA'])])),
+                ('model',
+                 GradientBoostingRegressor(learning_rate=np.float64(0.026813575389864702),
+                                           max_depth=7, min_samples_split=5,
+                                           n_estimators=289))]), 'SVR_tuned': Pipeline(steps=[('preprocessor',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('scaler',
+                                                                   StandardScaler())]),
+                                                  ['n_male', 'n_female', 'age',
+                                                   'hours_per_week',
+                                                   'attendance_rate',
+                                                   'time_asleep',
+                                                   'hours_squared',
+                                                   'attendance_squared',
+                                                   'attendance_x_hours',
+                                                   'attendance_x_hours_sleep']),
+                                                 ('nom',
+                                                  Pipeline(steps=[('onehot',
+                                                                   OneHotEncoder(dtype=<class 'float'>,
+                                                                                 handle_unknown='ignore',
+                                                                                 sparse_output=False))]),
+                                                  ['number_of_siblings',
+                                                   'direct_admission',
+                                                   'learning_style', 'tuition',
+                                                   'CCA'])])),
+                ('model',
+                 SVR(C=np.float64(6.864308836372036),
+                     epsilon=np.float64(0.12589936497869797), gamma=0.1))])}
+2025-10-03 13:02:30,593 - student_project - DEBUG - Returning tuned_metrics: {'randomforest_tuned': {'mse': 54.1027807656015, 'rmse': 7.355459249129282, 'mae': 5.377623275968826, 'rse': 0.1097778181882484, 'r2': 0.7102961654647558, 'r2_sd': 0.03403230819417489}, 'GradientBoosting_tuned': {'mse': 51.9954521913393, 'rmse': 7.210787210238512, 'mae': 5.3617329584987665, 'rse': 0.1076186354310121, 'r2': 0.7215802650979045, 'r2_sd': 0.04079878188557902}, 'SVR_tuned': {'mse': 58.5326215868616, 'rmse': 7.650661513023668, 'mae': 5.645565765405006, 'rse': 0.11418361521015338, 'r2': 0.6865757234811942, 'r2_sd': 0.037787808482357986}}
+2025-10-03 13:02:30,593 - student_project - INFO - Tuned models trained and evaluated

@@ -1,0 +1,79 @@
+file_path: './data/student_data.csv'
+target_column: final_test
+val_test_size: 0.2
+val_size: 0.5
+tuning:
+  method: RandomizedSearchCV
+  cv: 5  # Number of cross-validation folds
+  scoring: r2  # Metric used to evaluate the model
+  n_iter: 20  # Number of random combinations to try
+  random_state: 42  # For reproducibility
+  n_jobs: -1  # Use all available cores
+
+param_grid:
+  randomforest_tuned:
+    n_estimators: randint(100, 301)
+    max_depth: [10, 20, 30]
+    min_samples_split: randint(2, 11)
+    min_samples_leaf: randint(1, 5)
+  GradientBoosting_tuned:
+    n_estimators: randint(100, 301)
+    learning_rate: uniform(0.01, 0.19)
+    max_depth: [3, 5, 7]
+    min_samples_split: randint(2, 6)
+  SVR_tuned:
+    kernel: ['rbf']
+    C: uniform(0.1, 9.9)
+    epsilon: uniform(0.01, 0.19)
+    gamma: ['scale', 'auto', 0.1]
+
+default_tuned_models:
+  randomforest_tuned:
+    model: RandomForestRegressor
+    param_dist:
+      model__n_estimators: randint(100, 301)
+      model__max_depth: [10, 20, 30]
+      model__min_samples_split: randint(2, 11)
+      model__min_samples_leaf: randint(1, 5)
+  GradientBoosting_tuned:
+    model: GradientBoostingRegressor
+    param_dist:
+      model__n_estimators: randint(100, 301)
+      model__learning_rate: uniform(0.01, 0.19)
+      model__max_depth: [3, 5, 7]
+      model__min_samples_split: randint(2, 6)
+  SVR_tuned:
+    model: SVR
+    param_dist:
+      model__kernel: ['rbf']
+      model__C: uniform(0.1, 9.9)
+      model__epsilon: uniform(0.01, 0.19)
+      model__gamma: ['scale', 'auto', 0.1]
+
+baseline_models:
+  Linear Regression: LinearRegression
+  Lasso Regression: Lasso
+  Ridge Regression: Ridge
+  ElasticNet Regression: ElasticNet
+  Random Forest: RandomForestRegressor
+  Gradient Boosting: GradientBoostingRegressor
+  Support Vector Regression: SVR
+
+numerical_features:  # List of numerical features in the dataset
+  - n_male
+  - n_female
+  - age
+  - hours_per_week
+  - attendance_rate
+  - time_asleep
+  - hours_squared
+  - attendance_squared
+  - attendance_x_hours
+  - attendance_x_hours_sleep
+
+nominal_features:  # List of nominal (categorical) features that will be one-hot encoded.
+  - number_of_siblings
+  - direct_admission
+  - learning_style
+  - tuition
+  - CCA
